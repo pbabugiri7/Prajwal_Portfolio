@@ -19,6 +19,30 @@
     />
   </head>
   <body>
+    <!-- ======= LOGIN OVERLAY ======= -->
+    <div class="login-overlay" id="loginOverlay">
+      <div class="login-box">
+        <div class="login-logo">
+          <img src="assets/logo.png" alt="Logo" />
+          <span>prajwal<span>.dev</span></span>
+        </div>
+        <h2><i class="fas fa-lock"></i> Admin Access</h2>
+        <p class="login-sub">Enter your password to continue</p>
+        <form id="loginForm" autocomplete="off">
+          <div class="login-input-wrap">
+            <i class="fas fa-key"></i>
+            <input type="password" id="adminPassword" placeholder="Password" autofocus />
+            <button type="button" id="togglePwd" tabindex="-1"><i class="fas fa-eye"></i></button>
+          </div>
+          <div class="login-error" id="loginError">❌ Incorrect password. Try again.</div>
+          <button type="submit" class="login-btn">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+        </form>
+        <a href="index.html" class="login-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      </div>
+    </div>
+
     <!-- ---- Sidebar ---- -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">

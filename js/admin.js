@@ -2,9 +2,59 @@
 // admin.js — Full CRUD admin panel logic
 // ============================================================
 
+// ============================================================
+// PASSWORD PROTECTION
+// Change ADMIN_PASSWORD below to your own secret password!
+// ============================================================
+const ADMIN_PASSWORD = "prajwal@2025";
+const SESSION_KEY    = "admin_authenticated";
+
+function initLogin() {
+  const overlay  = document.getElementById("loginOverlay");
+  const form     = document.getElementById("loginForm");
+  const input    = document.getElementById("adminPassword");
+  const errorEl  = document.getElementById("loginError");
+  const toggleBtn = document.getElementById("togglePwd");
+
+  // Already logged in this session?
+  if (sessionStorage.getItem(SESSION_KEY) === "yes") {
+    overlay.classList.add("hidden");
+    setTimeout(() => overlay.remove(), 400);
+    return;
+  }
+
+  // Show/hide password toggle
+  toggleBtn.addEventListener("click", () => {
+    const isText = input.type === "text";
+    input.type = isText ? "password" : "text";
+    toggleBtn.querySelector("i").className = isText ? "fas fa-eye" : "fas fa-eye-slash";
+  });
+
+  // Login form submit
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (input.value === ADMIN_PASSWORD) {
+      sessionStorage.setItem(SESSION_KEY, "yes");
+      overlay.classList.add("hidden");
+      setTimeout(() => overlay.remove(), 400);
+    } else {
+      errorEl.classList.add("show");
+      input.value = "";
+      input.focus();
+      // Shake animation
+      overlay.querySelector(".login-box").style.animation = "none";
+      setTimeout(() => {
+        overlay.querySelector(".login-box").style.animation = "shake 0.4s ease";
+      }, 10);
+      setTimeout(() => errorEl.classList.remove("show"), 3000);
+    }
+  });
+}
+
 let data;
 
 document.addEventListener("DOMContentLoaded", () => {
+  initLogin();
   data = loadData();
   initSidebar();
   initProfileForm();
