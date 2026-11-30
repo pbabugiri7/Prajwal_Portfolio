@@ -98,10 +98,10 @@ const DEFAULT_DATA = {
       driveLink: "",
     },
     {
-      title: "E-commerce Sales Data Analysis",
+      title: "Salary Prediction Using Linear Regression",
       description:
-        "End-to-end analysis of an e-commerce dataset — data cleaning, sales trend analysis, customer segmentation, and interactive chart generation to identify revenue drivers.",
-      tags: ["Python", "Pandas", "Matplotlib", "Data Cleaning"],
+        "Developed a machine learning model using Python to predict employee salaries based on years of professional experience. Performed data exploration, preprocessing, model training, testing and evaluation using Linear Regression."
+      tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn"],
       githubLink: "",
       driveLink: "",
     },
