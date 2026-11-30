@@ -150,7 +150,12 @@ function renderPortfolio(d) {
       .map(
         (c) => `
       <div class="cert-card">
-        <div class="cert-badge">🏅</div>
+        <div class="cert-image">
+          ${c.image
+            ? `<a href="${esc(c.image).replace(/"/g, "&quot;")}" target="_blank" rel="noopener" title="Click to open full image"><img src="${esc(c.image).replace(/"/g, "&quot;")}" alt="${esc(c.title)} certificate" /></a>`
+            : `<div class="cert-placeholder"><i class="fas fa-image"></i><span>Certificate image</span></div>`
+          }
+        </div>
         <h3 class="cert-title">${esc(c.title)}</h3>
         <p class="cert-issuer">${esc(c.issuer)}</p>
         <p class="cert-year">${esc(c.year)}</p>
@@ -233,14 +238,65 @@ function initInteractions() {
 
   createParticles();
 
-  // Contact form
+  // Contact form (all fields required)
   const form = document.getElementById("contactForm");
+  const popup = document.getElementById("successPopup");
+  const closePopup = () => {
+    popup.classList.remove("show");
+    popup.setAttribute("aria-hidden", "true");
+  };
   if (form) {
+    const fields = form.querySelectorAll("input, textarea");
+    const labels = { name: "name", email: "email", subject: "subject", message: "message" };
+
+    const validate = (f) => {
+      const v = f.value.trim();
+      let msg = "";
+      if (!v) msg = `Please enter your ${labels[f.name] || "details"}.`;
+      else if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+        msg = "Please enter a valid email address.";
+      const group = f.closest(".form-group");
+      let err = group.querySelector(".field-error");
+      if (msg) {
+        if (!err) {
+          err = document.createElement("small");
+          err.className = "field-error";
+          group.appendChild(err);
+        }
+        err.textContent = msg;
+        f.classList.add("invalid");
+      } else {
+        if (err) err.remove();
+        f.classList.remove("invalid");
+      }
+      return !msg;
+    };
+
+    fields.forEach((f) => f.addEventListener("input", () => f.classList.contains("invalid") && validate(f)));
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      alert("Thank you for your message! I'll get back to you soon.");
+      let ok = true;
+      let first = null;
+      fields.forEach((f) => {
+        if (!validate(f)) {
+          ok = false;
+          if (!first) first = f;
+        }
+      });
+      if (!ok) {
+        first.focus();
+        return;
+      }
       form.reset();
+      popup.classList.add("show");
+      popup.setAttribute("aria-hidden", "false");
     });
+  }
+  if (popup) {
+    document.getElementById("popupClose").addEventListener("click", closePopup);
+    popup.addEventListener("click", (e) => e.target === popup && closePopup());
+    document.addEventListener("keydown", (e) => e.key === "Escape" && closePopup());
   }
 
   // Active nav on scroll

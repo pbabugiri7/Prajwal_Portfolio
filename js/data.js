@@ -1,5 +1,5 @@
 // ============================================================
-// data.js — Central data store with localStorage persistence
+// data.js — Central data store (edit values here)
 // ============================================================
 
 const DEFAULT_DATA = {
@@ -9,11 +9,11 @@ const DEFAULT_DATA = {
     tagline: "Turning raw data into actionable insights",
     summary:
       "Data Analyst with a B.Sc. CSIT and almost 2 years of experience in reporting and analytics. Passionate about uncovering stories hidden in data and building dashboards that drive business decisions.",
-    email: "prajwal@example.com",
-    phone: "+977-9800000000",
-    location: "Nepal",
-    linkedin: "#",
-    github: "#",
+    email: "pbabugiri@gmail.com",
+    phone: "9816047587",
+    location: "Kathmandu, Nepal",
+    linkedin: "https://www.linkedin.com/in/prajwal-babu-giri-52b965274/",
+    github: "https://github.com/pbabugiri7",
   },
 
   timeline: [
@@ -120,8 +120,25 @@ const DEFAULT_DATA = {
       title: "Data Analysis Training",
       issuer: "Code in Nepal",
       year: "2024",
+      image: "assets/c1.jpeg", // e.g. "assets/certificate.jpg" (leave empty to show placeholder)
       description:
         "Intensive training programme covering Python for data analysis, data wrangling, visualisation, and real-world projects.",
+    },
+    {
+      title: "Introduction to PySpark for Beginners",
+      issuer: "Simplilearn SkillUP",
+      year: "2025",
+      image: "assets/c2.jpeg", // e.g. "assets/certificate.jpg" (leave empty to show placeholder)
+      description:
+        "Online training on the basics of PySpark: Apache Spark with Python, working with DataFrames, and processing large datasets.",
+    },
+    {
+      title: "Introduction to Artificial Intelligence",
+      issuer: "Simplilearn SkillUP",
+      year: "2026",
+      image: "assets/c3.jpeg", // e.g. "assets/certificate.jpg" (leave empty to show placeholder)
+      description:
+        "Online training covering AI fundamentals: what AI is, its key concepts, common applications, and how it's used across industries.",
     },
   ],
 
@@ -153,28 +170,7 @@ const DEFAULT_DATA = {
   ],
 };
 
-// ---- Persistence helpers ----
-const STORAGE_KEY = "portfolio_data";
-
+// ---- Data loader (admin panel removed: edit DEFAULT_DATA above) ----
 function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch (e) {
-    console.warn("Could not load saved data, using defaults.", e);
-  }
-  return JSON.parse(JSON.stringify(DEFAULT_DATA));
-}
-
-function saveData(data) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch (e) {
-    console.error("Could not save data.", e);
-  }
-}
-
-function resetData() {
-  localStorage.removeItem(STORAGE_KEY);
   return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
