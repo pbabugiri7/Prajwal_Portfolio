@@ -90,15 +90,7 @@ const DEFAULT_DATA = {
 
   projects: [
     {
-      title: "Python Data Visualization – Exploratory Data Analysis",
-      description:
-        "Developed a Python-based data visualization project to explore, analyze, and visually represent datasets using different graphical techniques. Practiced univariate and bivariate analysis to understand data distributions, categorical frequencies, relationships, and correlations.",
-      tags: ["Python", "Numpy", "Pandas", "Matplotlib", "Seaborn"],
-      githubLink: "",
-      driveLink: "",
-    },
-    {
-      title: "Salary Prediction Using Linear Regression",
+      title: "E-commerce Sales Data Analysis",
       description:
         "End-to-end analysis of an e-commerce dataset — data cleaning, sales trend analysis, customer segmentation, and interactive chart generation to identify revenue drivers.",
       tags: ["Python", "Pandas", "Matplotlib", "Data Cleaning"],
